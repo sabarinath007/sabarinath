@@ -214,7 +214,7 @@ const QUICK_REPLIES: { label: string; answer: string }[] = [
   {
     label: "Featured Projects?",
     answer:
-      "Highlights include an AI-Based IoT Intrusion Detection System, a Personal AI Assistant, and a suite of Cybersecurity tools.",
+      "Highlights include an AI-Based IoT Intrusion Detection System, PawMart (a pet shop application), and Circle Save (a group savings application).",
   },
 ];
 
@@ -237,13 +237,25 @@ export function AssistantWidget({
     if (lower.includes("skill") || lower.includes("tech")) {
       return QUICK_REPLIES[0].answer;
     }
-    if (lower.includes("edu") || lower.includes("mca") || lower.includes("bca")) {
+    if (
+      lower.includes("edu") ||
+      lower.includes("mca") ||
+      lower.includes("bca")
+    ) {
       return QUICK_REPLIES[1].answer;
     }
-    if (lower.includes("project") || lower.includes("iot") || lower.includes("ai")) {
+    if (
+      lower.includes("project") ||
+      lower.includes("iot") ||
+      lower.includes("ai")
+    ) {
       return QUICK_REPLIES[2].answer;
     }
-    if (lower.includes("contact") || lower.includes("hire") || lower.includes("email")) {
+    if (
+      lower.includes("contact") ||
+      lower.includes("hire") ||
+      lower.includes("email")
+    ) {
       return "You can reach Sabari directly at sabari.dev@example.com or click 'Send a Message'!";
     }
     return "Sabari builds scalable web applications and explores AI & cybersecurity. Feel free to explore the sections or send a message!";
@@ -267,7 +279,9 @@ export function AssistantWidget({
           <div className="flex items-center justify-between bg-[#16D979] px-4 py-3 text-[#080F12]">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" />
-              <span className="text-sm font-bold">Ask Sabari&apos;s Assistant</span>
+              <span className="text-sm font-bold">
+                Ask Sabari&apos;s Assistant
+              </span>
             </div>
             <button
               type="button"

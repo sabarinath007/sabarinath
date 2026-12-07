@@ -3,6 +3,7 @@
 import React from "react";
 import {
   SiDrizzle,
+  SiGithub,
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
@@ -23,6 +24,7 @@ const HERO_TECH = [
   { name: "Prisma", Icon: SiPrisma, color: "#F4F6FC" },
   { name: "Drizzle", Icon: SiDrizzle, color: "#C5F74F" },
   { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#38BDF8" },
+  { name: "GitHub", Icon: SiGithub, color: "#F4F6FC" },
 ];
 
 export function TechStack() {
@@ -38,7 +40,9 @@ export function TechStack() {
               className="h-6 w-6"
               style={{
                 color:
-                  name === "Next.js" || name === "Prisma" ? undefined : color,
+                  name === "Next.js" || name === "Prisma" || name === "GitHub"
+                    ? undefined
+                    : color,
               }}
             />
             <span className="text-[11px] font-medium text-slate-600 dark:text-[#A5AFBF]">

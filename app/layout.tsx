@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SABARI. | Developer Portfolio",
+  title: "SABARINATH",
   description:
     "Sabari — Developer, Technology Enthusiast, Problem Solver. Building scalable web applications, AI, and cybersecurity solutions.",
 };

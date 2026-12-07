@@ -1,27 +1,23 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, Menu, Moon, Sun, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import type { SectionId } from "@/lib/portfolio-data";
 
 interface NavbarProps {
   activeSection: SectionId;
-  isDark: boolean;
-  onToggleDark: () => void;
   onNavigate: (id: SectionId) => void;
 }
 
 const NAV_ITEMS: { id: SectionId; label: string }[] = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
+  /*{ id: "projects", label: "Projects" },*/
   { id: "contact", label: "Contact" },
 ];
 
 export function Navbar({
   activeSection,
-  isDark,
-  onToggleDark,
   onNavigate,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -64,8 +60,8 @@ export function Navbar({
           <span className="font-mono text-xl font-black tracking-tighter text-[#16D979]">
             &lt;/&gt;
           </span>
-          <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-[#F4F6FC]">
-            SABARI.
+          <span className="text-lg  tracking-widest text-slate-900 dark:text-[#F4F6FC]">
+            SABARINATH
           </span>
         </button>
 
@@ -93,33 +89,7 @@ export function Navbar({
             })}
           </nav>
 
-          <div className="h-4 w-px bg-black/15 dark:bg-white/15" />
-
-          {/* Dark Mode Toggle */}
-          <button
-            type="button"
-            onClick={onToggleDark}
-            aria-label="Toggle color theme"
-            className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-[#A5AFBF] hover:text-[#F4F6FC]"
-          >
-            {isDark ? (
-              <Moon className="h-3.5 w-3.5 text-[#A5AFBF]" />
-            ) : (
-              <Sun className="h-3.5 w-3.5 text-amber-500" />
-            )}
-            <span>Dark Mode</span>
-            <span
-              className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                isDark ? "bg-[#087A49]" : "bg-slate-300"
-              }`}
-            >
-              <span
-                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform ${
-                  isDark ? "translate-x-4.5" : "translate-x-1"
-                }`}
-              />
-            </span>
-          </button>
+          <div className="h-4 w-px bg-white/15" />
 
           {/* Download CV */}
           <button
