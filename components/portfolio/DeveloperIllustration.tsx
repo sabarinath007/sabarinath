@@ -1,20 +1,24 @@
 "use client";
 
 import React from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 
 const FRAMES = Array.from({ length: 9 }, (_, i) => `/images/image-${i}.png`);
 
 interface DeveloperIllustrationProps {
   currentFrame: number;
   isPlaying: boolean;
+  isMuted?: boolean;
   onReplay: () => void;
+  onToggleMute?: () => void;
 }
 
 export function DeveloperIllustration({
   currentFrame,
   isPlaying,
+  isMuted = false,
   onReplay,
+  onToggleMute,
 }: DeveloperIllustrationProps) {
   return (
     <div className="relative flex w-full flex-col items-center justify-center py-2 sm:py-4">
@@ -51,16 +55,31 @@ export function DeveloperIllustration({
         />
       </div>
 
-      {/* Replay Control */}
-      <div className="relative z-20 mt-3 flex items-center gap-3">
+      {/* Replay & Audio Controls */}
+      <div className="relative z-20 mt-3 flex items-center gap-2.5">
         <button
           type="button"
           onClick={onReplay}
-          className="inline-flex items-center gap-1.5 rounded-full border border-black/15 dark:border-white/20 bg-white/85 dark:bg-[#101A1E]/90 px-3.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-[#F4F6FC] hover:border-[#16D979] hover:text-[#087A49] dark:hover:text-[#16D979] transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#101A1E]/90 px-3.5 py-1.5 text-xs font-semibold text-[#F4F6FC] hover:border-[#16D979] hover:text-[#16D979] transition-colors"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>{isPlaying ? "Replay Intro" : "Replay"}</span>
         </button>
+
+        {onToggleMute && (
+          <button
+            type="button"
+            onClick={onToggleMute}
+            aria-label={isMuted ? "Unmute intro audio" : "Mute intro audio"}
+            className="inline-flex items-center justify-center rounded-full border border-white/20 bg-[#101A1E]/90 p-1.5 text-[#A5AFBF] hover:border-[#16D979] hover:text-[#16D979] transition-colors"
+          >
+            {isMuted ? (
+              <VolumeX className="h-3.5 w-3.5" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5" />
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

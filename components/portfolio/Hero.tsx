@@ -8,29 +8,28 @@ import { TechStack } from "./TechStack";
 import { DeveloperIllustration } from "./DeveloperIllustration";
 import { ScrollIndicator } from "./ScrollIndicator";
 
-const TOTAL_DURATION_MS = 6000;
-const REVEAL_HEADLINE_MS = 3000;
+const TOTAL_DURATION_MS = 4000;
+const REVEAL_HEADLINE_MS = 1000;
 const FRAME_SOURCES = Array.from(
   { length: 9 },
   (_, i) => `/images/image-${i}.png`,
 );
 
 /**
- * Maps elapsed time (0..6000ms) to frame index 0..8:
- * - 0.0s - 1.5s: frames 0-2 (standing up)
- * - 1.5s - 3.0s: frames 2-4 (turning)
- * - 3.0s - 4.8s: frames 4-7 (introduction gestures)
- * - 4.8s - 6.0s: frames 7-8 (final pose, held at 8)
+ * Maps elapsed time (0..3000ms) synced to the voice intro ("Hey, I am Sabarinath"):
+ * - 0.00s - 1.00s: frames 0-3 (standing up & turning before "Hey")
+ * - 1.00s - 2.60s: frames 4-7 (introduction gestures during "Hey, I am Sabarinath")
+ * - 2.60s - 3.00s: frame 8 (final pose, held)
  */
 function getFrameForElapsed(elapsedMs: number): number {
-  if (elapsedMs < 750) return 0;
-  if (elapsedMs < 1500) return 1;
-  if (elapsedMs < 2250) return 2;
-  if (elapsedMs < 3000) return 3;
-  if (elapsedMs < 3600) return 4;
-  if (elapsedMs < 4200) return 5;
-  if (elapsedMs < 4800) return 6;
-  if (elapsedMs < 5400) return 7;
+  if (elapsedMs < 250) return 0;
+  if (elapsedMs < 500) return 1;
+  if (elapsedMs < 750) return 2;
+  if (elapsedMs < 1000) return 3;
+  if (elapsedMs < 1400) return 4;
+  if (elapsedMs < 1800) return 5;
+  if (elapsedMs < 2200) return 6;
+  if (elapsedMs < 2600) return 7;
   return 8;
 }
 
@@ -43,13 +42,19 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
   const [currentFrame, setCurrentFrame] = useState(0);
   const [showHeadline, setShowHeadline] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const rafRef = useRef<number | null>(null);
   const runIdRef = useRef(0);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const isMutedRef = useRef(false);
 
   const stopPlayback = useCallback(() => {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
     }
   }, []);
 
@@ -59,6 +64,13 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
     setCurrentFrame(0);
     setShowHeadline(false);
     setIsPlaying(true);
+
+    if (audioRef.current && !isMutedRef.current) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().catch(() => {
+        // Autoplay may be blocked before user interaction; Replay will play it.
+      });
+    }
 
     const startTime = performance.now();
 
@@ -87,6 +99,13 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
   }, [stopPlayback]);
 
   useEffect(() => {
+    const audio = new Audio(
+      "/audio/WhatsApp%20Audio%202026-12-07%20at%2011.48.06%20PM.mp4",
+    );
+    audio.preload = "auto";
+    audio.volume = 1;
+    audioRef.current = audio;
+
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const applyReducedState = () => {
@@ -133,8 +152,24 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
       cancelled = true;
       stopPlayback();
       mediaQuery.removeEventListener("change", handleChange);
+      audio.pause();
+      audioRef.current = null;
     };
   }, [startSequence, stopPlayback]);
+
+  const handleToggleMute = () => {
+    setIsMuted((prev) => {
+      const next = !prev;
+      isMutedRef.current = next;
+      if (audioRef.current) {
+        audioRef.current.muted = next;
+        if (next) {
+          audioRef.current.pause();
+        }
+      }
+      return next;
+    });
+  };
 
   const handleReplay = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -231,7 +266,9 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
           <DeveloperIllustration
             currentFrame={currentFrame}
             isPlaying={isPlaying}
+            isMuted={isMuted}
             onReplay={handleReplay}
+            onToggleMute={handleToggleMute}
           />
         </div>
       </div>
