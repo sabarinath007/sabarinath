@@ -48,36 +48,32 @@ export const PORTFOLIO_PROFILE = {
   aboutTitle: "A LITTLE ABOUT ME",
   aboutBio:
     "I'm a postgraduate computer applications student passionate about software development, artificial intelligence and cybersecurity.",
-  contactEmail: "sabari.dev@example.com",
+  contactEmail: "sabaripm007@gmail.com",
   socials: [
     {
       label: "Email",
-      value: "sabari.dev@example.com",
+      value: "sabarinathpm007@gmail.com",
       hint: "Direct Inbox",
-      href: "mailto:sabari.dev@example.com",
+      href: "mailto:sabarinathpm007@gmail.com",
       key: "email" as const,
     },
     {
       label: "LinkedIn",
       value: "linkedin.com/in/sabari",
       hint: "Let's Connect",
-      href: "https://linkedin.com",
+      href: "https://www.linkedin.com/in/sabarinath-pm",
+
+
       key: "linkedin" as const,
     },
     {
       label: "GitHub",
-      value: "github.com/sabari",
+      value: "sabarinathpm",
       hint: "Code & Repos",
-      href: "https://github.com",
+      href: "https://github.com/sabarinath007",
       key: "github" as const,
     },
-    {
-      label: "Instagram",
-      value: "@sabari.dev",
-      hint: "Creative Feed",
-      href: "https://instagram.com",
-      key: "instagram" as const,
-    },
+    
   ],
 };
 

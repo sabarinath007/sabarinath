@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Code2, Copy, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import {
   SiDrizzle,
   SiGithub,
@@ -50,7 +50,6 @@ const TOOLS_STACK = [
 export function PortfolioShell() {
   const [activeSection, setActiveSection] = useState<SectionId>("hero");
   const [contactOpen, setContactOpen] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Scroll-spy
   useEffect(() => {
@@ -80,16 +79,6 @@ export function PortfolioShell() {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PORTFOLIO_PROFILE.contactEmail);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 1800);
-    } catch {
-      // Clipboard fallback ignored
     }
   };
 
@@ -125,7 +114,7 @@ export function PortfolioShell() {
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-3">
               <span className="inline-block font-mono text-xs font-bold tracking-[0.18em] text-[#087A49] dark:text-[#16D979]">
-                {"// ABOUT ME"}
+                {}
               </span>
               <h2 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-black uppercase tracking-tight leading-[1.06] text-slate-900 dark:text-[#F4F6FC]">
                 <span className="block">I LIKE FIGURING</span>
@@ -152,7 +141,7 @@ export function PortfolioShell() {
         <section id="skills" className="py-20 scroll-mt-20">
           <div>
             <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#087A49] dark:text-[#16D979]">
-              {"// TECH STACK"}
+              {}
             </span>
             <h2 className="mt-1.5 text-3xl sm:text-4xl font-black uppercase tracking-tight text-slate-900 dark:text-[#F4F6FC]">
               TOOLS I WORK WITH
@@ -181,131 +170,117 @@ export function PortfolioShell() {
         </section>
 
         {/* CONTACT SECTION */}
-        <section id="contact" className="py-20 pb-28 scroll-mt-20">
-          <div className="rounded-3xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#101A1E] p-8 sm:p-10 shadow-sm">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <span className="font-mono text-xs font-semibold tracking-wider text-[#087A49] dark:text-[#16D979]">
-                  {"// GET IN TOUCH"}
-                </span>
-                <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-[#F4F6FC]">
-                  LET&apos;S BUILD SOMETHING!
-                </h2>
-                <p className="mt-2 text-sm sm:text-base font-semibold text-[#087A49] dark:text-[#16D979]">
-                  THANKS FOR VISITING! LET&apos;S TURN IDEAS INTO REALITY.
-                </p>
-              </div>
+        <section
+          id="contact"
+          className="relative mb-16 overflow-hidden rounded-3xl border border-white/10 px-6 py-16 sm:px-12 sm:py-20 scroll-mt-20"
+        >
+          {/* Subtle grid background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(22,217,121,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,217,121,0.45) 1px, transparent 1px)",
+              backgroundSize: "44px 44px",
+            }}
+          />
 
-              <button
-                type="button"
-                onClick={() => setContactOpen(true)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#16D979] px-6 py-3 text-sm font-bold text-[#080F12] shadow-[0_0_24px_rgba(22,217,121,0.3)] hover:bg-[#19ea83] transition-all"
-              >
-                <Send className="h-4 w-4" />
-                Send a Message
-              </button>
+          <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            {/* Left Column */}
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-block font-mono text-xs font-bold tracking-[0.18em] text-[#16D979]">
+                {}
+              </span>
+              <h2 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-black uppercase tracking-tight leading-[1.06] text-[#F4F6FC]">
+                <span className="block">LET&apos;S BUILD</span>
+                <span className="mt-1.5 inline-block bg-[#F5B800] px-3 py-0.5 text-[#080F12]">
+                  SOMETHING.
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-[#A5AFBF]">
+                Have a project in mind? I&apos;d love to hear about it.
+              </p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F5B800] px-5 py-3 text-sm font-bold text-[#080F12] hover:bg-[#ffc71f] transition-colors"
+                >
+                  <span>Send a message</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {PORTFOLIO_PROFILE.socials.map((item) => {
-                const renderIcon = () => {
-                  if (item.key === "email") return <Mail className="h-5 w-5" />;
-                  if (item.key === "linkedin") {
+            {/* Right Column */}
+            <div className="lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-12">
+              <div className="divide-y divide-white/15">
+                {PORTFOLIO_PROFILE.socials.map((item) => {
+                  const renderIcon = () => {
+                    if (item.key === "email") return <Mail className="h-5 w-5" />;
+                    if (item.key === "linkedin") {
+                      return (
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5 fill-current"
+                          aria-hidden="true"
+                        >
+                          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                        </svg>
+                      );
+                    }
+                    if (item.key === "github") {
+                      return (
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-5 w-5 fill-current"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                        </svg>
+                      );
+                    }
                     return (
                       <svg
                         viewBox="0 0 24 24"
                         className="h-5 w-5 fill-current"
                         aria-hidden="true"
                       >
-                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                        <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
                       </svg>
                     );
-                  }
-                  if (item.key === "github") {
-                    return (
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-5 w-5 fill-current"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
-                      </svg>
-                    );
-                  }
-                  return (
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5 fill-current"
-                      aria-hidden="true"
-                    >
-                      <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
-                    </svg>
-                  );
-                };
+                  };
 
-                return (
-                  <div
-                    key={item.label}
-                    className="group rounded-2xl border border-black/10 dark:border-white/15 bg-slate-50 dark:bg-[#080F12]/80 p-4 transition-all hover:-translate-y-1 hover:border-[#16D979]/60"
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16D979]/15 text-[#087A49] dark:text-[#16D979]">
-                        {renderIcon()}
+                  const isEmail = item.key === "email";
+
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={isEmail ? undefined : "_blank"}
+                      rel={isEmail ? undefined : "noopener noreferrer"}
+                      className="group flex items-center justify-between py-4 transition-colors hover:bg-white/[0.02] first:pt-2 last:pb-2"
+                    >
+                      <div className="flex items-center gap-4 min-w-0">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center text-[#16D979]">
+                          {renderIcon()}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold text-[#F4F6FC]">
+                            {item.label}
+                          </div>
+                          <div className="truncate text-xs text-[#A5AFBF]">
+                            {item.value}
+                          </div>
+                        </div>
                       </div>
-                      {item.key === "email" ? (
-                        <button
-                          type="button"
-                          onClick={handleCopyEmail}
-                          className="inline-flex items-center gap-1 rounded-lg bg-white dark:bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-slate-600 dark:text-[#A5AFBF] hover:text-[#16D979]"
-                        >
-                          {copiedEmail ? (
-                            <>
-                              <Check className="h-3 w-3 text-[#16D979]" />
-                              Copied
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3 w-3" />
-                              Copy
-                            </>
-                          )}
-                        </button>
-                      ) : (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={item.label}
-                          className="rounded-lg p-1.5 text-slate-400 hover:text-[#16D979]"
-                        >
-                          <ArrowUpRight className="h-4 w-4" />
-                        </a>
-                      )}
-                    </div>
-                    <h3 className="mt-3 font-bold text-slate-900 dark:text-[#F4F6FC]">
-                      {item.label}
-                    </h3>
-                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-[#A5AFBF]">
-                      {item.value}
-                    </p>
-                    <span className="mt-2 inline-block rounded-md bg-[#16D979]/12 px-2 py-0.5 text-[11px] font-semibold text-[#087A49] dark:text-[#16D979]">
-                      {item.hint}
-                    </span>
-                  </div>
-                );
-              })}
+                      <ArrowUpRight className="ml-4 h-4 w-4 shrink-0 text-[#A5AFBF] group-hover:text-[#16D979] transition-colors" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
-
-          <footer className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-[#A5AFBF]">
-            <div className="flex items-center gap-2 font-semibold">
-              <Code2 className="h-4 w-4 text-[#16D979]" />
-              <span>SABARI. — Developer Portfolio</span>
-            </div>
-            <span>
-              Built with Next.js, Three.js, Framer Motion &amp; Tailwind CSS
-            </span>
-          </footer>
         </section>
       </main>
 
