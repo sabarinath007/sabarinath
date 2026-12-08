@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Send } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import type { SectionId } from "@/lib/portfolio-data";
-import { AvailabilityBadge } from "./AvailabilityBadge";
 import { TechStack } from "./TechStack";
 import { DeveloperIllustration } from "./DeveloperIllustration";
 import { ScrollIndicator } from "./ScrollIndicator";
@@ -186,12 +185,12 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bg-slate-50 dark:bg-[#080F12] transition-colors"
+      className="relative overflow-hidden bg-[#080F12]"
     >
       {/* Subtle grid background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(22,217,121,0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,217,121,0.4) 1px, transparent 1px)",
@@ -208,12 +207,10 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-120px)] max-w-7xl flex-col lg:flex-row items-center gap-8 px-5 pt-8 pb-4 sm:px-8 lg:py-10">
         {/* Left Column (~45%) */}
         <div className="w-full lg:w-[45%] space-y-5">
-          <AvailabilityBadge />
-
-          {/* Headline revealed at 5 seconds (or immediately for reduced motion), fixed space reserved */}
+          {/* Headline revealed at FRAME_START_MS[4], fixed space reserved */}
           <div className="min-h-[112px] sm:min-h-[144px] flex items-center">
             <h1
-              className={`text-4xl sm:text-5xl xl:text-[4.1rem] font-black uppercase tracking-tight leading-[1.04] text-slate-900 dark:text-[#F4F6FC] transition-opacity duration-500 ${
+              className={`text-4xl sm:text-5xl xl:text-[4.1rem] font-black uppercase tracking-tight leading-[1.04] text-[#F4F6FC] transition-opacity duration-500 ${
                 showHeadline ? "opacity-100" : "opacity-0"
               }`}
             >
@@ -228,12 +225,12 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
             </h1>
           </div>
 
-          <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-[#F4F6FC]">
+          <p className="text-base sm:text-lg font-bold text-[#F4F6FC]">
             I build web and mobile apps that make complex tasks feel
             simple.{" "}
           </p>
 
-          <p className="max-w-md text-sm leading-relaxed text-slate-600 dark:text-[#A5AFBF]">
+          <p className="max-w-md text-sm leading-relaxed text-[#A5AFBF]">
             From the first screen to the API behind it, I build software that’s
             intuitive to use and easy to maintain
           </p>
@@ -267,6 +264,7 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
         {/* Right Column (~55%) */}
         <div className="w-full lg:w-[55%]">
           <DeveloperIllustration
+            frames={FRAME_SOURCES}
             currentFrame={currentFrame}
             isPlaying={isPlaying}
             isMuted={isMuted}

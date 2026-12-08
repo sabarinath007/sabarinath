@@ -83,11 +83,8 @@ export function PortfolioShell() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#080F12] text-slate-900 dark:text-[#F4F6FC] transition-colors duration-300">
-      <Navbar
-        activeSection={activeSection}
-        onNavigate={scrollToSection}
-      />
+    <div className="min-h-screen bg-[#080F12] text-[#F4F6FC]">
+      <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
       <Hero
         onNavigate={scrollToSection}
@@ -98,12 +95,12 @@ export function PortfolioShell() {
         {/* ABOUT SECTION */}
         <section
           id="about"
-          className="relative my-10 overflow-hidden rounded-3xl border border-black/8 dark:border-white/10 px-6 py-16 sm:px-10 sm:py-20 scroll-mt-20"
+          className="relative my-10 overflow-hidden rounded-3xl border border-white/10 px-6 py-16 sm:px-10 sm:py-20 scroll-mt-20"
         >
           {/* Subtle grid background */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.05] dark:opacity-[0.07]"
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
             style={{
               backgroundImage:
                 "linear-gradient(to right, rgba(22,217,121,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,217,121,0.45) 1px, transparent 1px)",
@@ -113,10 +110,10 @@ export function PortfolioShell() {
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-3">
-              <span className="inline-block font-mono text-xs font-bold tracking-[0.18em] text-[#087A49] dark:text-[#16D979]">
+              <span className="inline-block font-mono text-xs font-bold tracking-[0.18em] text-[#16D979]">
                 {}
               </span>
-              <h2 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-black uppercase tracking-tight leading-[1.06] text-slate-900 dark:text-[#F4F6FC]">
+              <h2 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-black uppercase tracking-tight leading-[1.06] text-[#F4F6FC]">
                 <span className="block">I LIKE FIGURING</span>
                 <span className="mt-1.5 inline-block bg-[#F5B800] px-3 py-0.5 text-[#080F12]">
                   THINGS OUT.
@@ -125,11 +122,11 @@ export function PortfolioShell() {
             </div>
 
             <div className="lg:col-span-6 lg:border-l lg:border-[#16D979]/75 lg:pl-10 space-y-5">
-              <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-[#F4F6FC]/90">
+              <p className="text-base sm:text-lg leading-relaxed text-[#F4F6FC]/90">
                 I&apos;m Sabarinath. When I get stuck on a problem, I break it
                 into smaller pieces until I find something I can test.
               </p>
-              <p className="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-[#F4F6FC]/90">
+              <p className="text-base sm:text-lg leading-relaxed text-[#F4F6FC]/90">
                 I&apos;m happiest when a rough idea starts to click and I can
                 see what to try next.
               </p>
@@ -140,10 +137,10 @@ export function PortfolioShell() {
         {/* TECH STACK SECTION */}
         <section id="skills" className="py-20 scroll-mt-20">
           <div>
-            <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#087A49] dark:text-[#16D979]">
+            <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#16D979]">
               {}
             </span>
-            <h2 className="mt-1.5 text-3xl sm:text-4xl font-black uppercase tracking-tight text-slate-900 dark:text-[#F4F6FC]">
+            <h2 className="mt-1.5 text-3xl sm:text-4xl font-black uppercase tracking-tight text-[#F4F6FC]">
               TOOLS I WORK WITH
             </h2>
           </div>
@@ -152,16 +149,16 @@ export function PortfolioShell() {
             {TOOLS_STACK.map(({ name, role, Icon, color }) => (
               <div
                 key={name}
-                className="group flex flex-col items-center justify-center rounded-2xl border border-black/10 dark:border-[#16D979]/22 bg-white dark:bg-[#0B1418]/90 px-6 py-8 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#16D979]/65 hover:shadow-[0_12px_30px_rgba(22,217,121,0.12)]"
+                className="group flex flex-col items-center justify-center rounded-2xl border border-[#16D979]/22 bg-[#0B1418]/90 px-6 py-8 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#16D979]/65 hover:shadow-[0_12px_30px_rgba(22,217,121,0.12)]"
               >
                 <Icon
-                  className="h-12 w-12 text-slate-900 dark:text-[#F4F6FC] transition-transform duration-200 group-hover:scale-110"
+                  className="h-12 w-12 text-[#F4F6FC] transition-transform duration-200 group-hover:scale-110"
                   style={color ? { color } : undefined}
                 />
-                <span className="mt-4 text-base font-bold text-slate-900 dark:text-[#F4F6FC]">
+                <span className="mt-4 text-base font-bold text-[#F4F6FC]">
                   {name}
                 </span>
-                <span className="mt-0.5 text-xs font-medium text-slate-500 dark:text-[#A5AFBF]">
+                <span className="mt-0.5 text-xs font-medium text-[#A5AFBF]">
                   {role}
                 </span>
               </div>
@@ -217,7 +214,8 @@ export function PortfolioShell() {
               <div className="divide-y divide-white/15">
                 {PORTFOLIO_PROFILE.socials.map((item) => {
                   const renderIcon = () => {
-                    if (item.key === "email") return <Mail className="h-5 w-5" />;
+                    if (item.key === "email")
+                      return <Mail className="h-5 w-5" />;
                     if (item.key === "linkedin") {
                       return (
                         <svg

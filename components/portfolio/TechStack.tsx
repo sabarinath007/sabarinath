@@ -45,7 +45,7 @@ export function TechStack() {
                     : color,
               }}
             />
-            <span className="text-[11px] font-medium text-slate-600 dark:text-[#A5AFBF]">
+            <span className="text-[11px] font-medium text-[#A5AFBF]">
               {name}
             </span>
           </div>

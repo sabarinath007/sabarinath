@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2, MessageCircle, Send, Sparkles, X } from "lucide-react";
-import type { ProjectItem } from "@/lib/portfolio-data";
+import { PORTFOLIO_PROFILE, type ProjectItem } from "@/lib/portfolio-data";
 import { ProjectVisual } from "./project-visuals";
 
 export function ProjectDetailModal({
@@ -83,22 +83,66 @@ export function ContactModal({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!open) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSent(true);
-    setTimeout(() => {
-      setSent(false);
-      setName("");
-      setEmail("");
-      setMessage("");
-      onClose();
-    }, 1700);
+    if (!name.trim() || !email.trim() || !message.trim() || sending) return;
+
+    setSending(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        throw new Error(data.error || "Could not send message.");
+      }
+
+      setSent(true);
+      closeTimerRef.current = setTimeout(() => {
+        setSent(false);
+        setName("");
+        setEmail("");
+        setMessage("");
+        onClose();
+      }, 1700);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not send message.",
+      );
+    } finally {
+      setSending(false);
+    }
   };
+
+  const mailtoHref = `mailto:${PORTFOLIO_PROFILE.contactEmail}?subject=${encodeURIComponent(
+    `Portfolio Message from ${name || "Visitor"}`,
+  )}&body=${encodeURIComponent(
+    `From: ${name} (${email})\n\n${message}`,
+  )}`;
 
   return (
     <div
@@ -181,12 +225,25 @@ export function ContactModal({
               />
             </div>
 
+            {error && (
+              <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300">
+                <p>{error}</p>
+                <a
+                  href={mailtoHref}
+                  className="mt-1 inline-block font-semibold text-[#16D979] underline"
+                >
+                  Open in your email app instead
+                </a>
+              </div>
+            )}
+
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#16D979] px-4 py-2.5 text-sm font-bold text-[#080F12] shadow-[0_0_20px_rgba(22,217,121,0.3)] hover:bg-[#19ea83] transition-colors"
+              disabled={sending}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#16D979] px-4 py-2.5 text-sm font-bold text-[#080F12] shadow-[0_0_20px_rgba(22,217,121,0.3)] hover:bg-[#19ea83] disabled:opacity-60 transition-colors"
             >
               <Send className="h-4 w-4" />
-              Send Message
+              {sending ? "Sending..." : "Send Message"}
             </button>
           </form>
         )}
@@ -256,7 +313,7 @@ export function AssistantWidget({
       lower.includes("hire") ||
       lower.includes("email")
     ) {
-      return "You can reach Sabari directly at sabari.dev@example.com or click 'Send a Message'!";
+      return `You can reach Sabari directly at ${PORTFOLIO_PROFILE.contactEmail} or click 'Send a Message'!`;
     }
     return "Sabari builds scalable web applications and explores AI & cybersecurity. Feel free to explore the sections or send a message!";
   };

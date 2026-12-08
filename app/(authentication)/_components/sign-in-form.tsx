@@ -54,9 +54,8 @@ export const SignInForm = () => {
         </Badge>
       )}
       <FieldGroup>
-        <form.Field
-          name="email"
-          children={(field) => {
+        <form.Field name="email">
+          {(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
             return (
@@ -78,11 +77,10 @@ export const SignInForm = () => {
               </Field>
             );
           }}
-        />
+        </form.Field>
 
-        <form.Field
-          name="password"
-          children={(field) => {
+        <form.Field name="password">
+          {(field) => {
             const isInvalid =
               field.state.meta.isTouched && !field.state.meta.isValid;
             return (
@@ -104,7 +102,7 @@ export const SignInForm = () => {
               </Field>
             );
           }}
-        />
+        </form.Field>
       </FieldGroup>
       <Button type="submit">Submit</Button>
     </form>

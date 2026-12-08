@@ -3,9 +3,8 @@
 import React from "react";
 import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 
-const FRAMES = Array.from({ length: 9 }, (_, i) => `/images/image-${i}.png`);
-
 interface DeveloperIllustrationProps {
+  frames: readonly string[];
   currentFrame: number;
   isPlaying: boolean;
   isMuted?: boolean;
@@ -14,6 +13,7 @@ interface DeveloperIllustrationProps {
 }
 
 export function DeveloperIllustration({
+  frames,
   currentFrame,
   isPlaying,
   isMuted = false,
@@ -30,7 +30,7 @@ export function DeveloperIllustration({
 
       {/* Fixed-size, fixed-position frame container (no layout shift across frames 0-8) */}
       <div className="relative z-10 w-full max-w-[520px] aspect-[10/9] overflow-hidden rounded-2xl">
-        {FRAMES.map((src, index) => (
+        {frames.map((src, index) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={src}
@@ -51,7 +51,7 @@ export function DeveloperIllustration({
         {/* Soft bottom edge blend */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-slate-50 dark:from-[#080F12] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-[#080F12] to-transparent"
         />
       </div>
 
