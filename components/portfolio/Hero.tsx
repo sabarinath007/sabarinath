@@ -235,8 +235,8 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
             intuitive to use and easy to maintain
           </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-1">
+          {/* CTA Buttons (desktop/tablet only) */}
+          <div className="hidden md:flex flex-wrap items-center gap-3.5 pt-1">
             <a
               href="https://wa.me/917907491749"
               target="_blank"

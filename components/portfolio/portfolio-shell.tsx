@@ -145,20 +145,20 @@ export function PortfolioShell() {
             </h2>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {TOOLS_STACK.map(({ name, role, Icon, color }) => (
               <div
                 key={name}
-                className="group flex flex-col items-center justify-center rounded-2xl border border-[#16D979]/22 bg-[#0B1418]/90 px-6 py-8 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#16D979]/65 hover:shadow-[0_12px_30px_rgba(22,217,121,0.12)]"
+                className="group flex flex-col items-center justify-center rounded-xl border border-[#16D979]/22 bg-[#0B1418]/90 px-4 py-5 text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#16D979]/65 hover:shadow-[0_12px_30px_rgba(22,217,121,0.12)]"
               >
                 <Icon
-                  className="h-12 w-12 text-[#F4F6FC] transition-transform duration-200 group-hover:scale-110"
+                  className="h-8 w-8 text-[#F4F6FC] transition-transform duration-200 group-hover:scale-110"
                   style={color ? { color } : undefined}
                 />
-                <span className="mt-4 text-base font-bold text-[#F4F6FC]">
+                <span className="mt-2.5 text-sm font-bold text-[#F4F6FC]">
                   {name}
                 </span>
-                <span className="mt-0.5 text-xs font-medium text-[#A5AFBF]">
+                <span className="mt-0.5 text-[11px] font-medium text-[#A5AFBF]">
                   {role}
                 </span>
               </div>
@@ -169,7 +169,7 @@ export function PortfolioShell() {
         {/* CONTACT SECTION */}
         <section
           id="contact"
-          className="relative mb-16 overflow-hidden rounded-3xl border border-white/10 px-6 py-16 sm:px-12 sm:py-20 scroll-mt-20"
+          className="relative mb-12 overflow-hidden rounded-3xl border border-white/10 px-5 py-10 sm:px-8 sm:py-12 scroll-mt-20"
         >
           {/* Subtle grid background */}
           <div
@@ -182,26 +182,26 @@ export function PortfolioShell() {
             }}
           />
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Column */}
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-6 space-y-4">
               <span className="inline-block font-mono text-xs font-bold tracking-[0.18em] text-[#16D979]">
                 {}
               </span>
-              <h2 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-black uppercase tracking-tight leading-[1.06] text-[#F4F6FC]">
+              <h2 className="text-3xl sm:text-4xl xl:text-[2.75rem] font-black uppercase tracking-tight leading-[1.06] text-[#F4F6FC]">
                 <span className="block">LET&apos;S BUILD</span>
                 <span className="mt-1.5 inline-block bg-[#F5B800] px-3 py-0.5 text-[#080F12]">
                   SOMETHING.
                 </span>
               </h2>
-              <p className="text-sm sm:text-base text-[#A5AFBF]">
+              <p className="text-sm text-[#A5AFBF]">
                 Have a project in mind? I&apos;d love to hear about it.
               </p>
               <div className="pt-1">
                 <button
                   type="button"
                   onClick={() => setContactOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#F5B800] px-5 py-3 text-sm font-bold text-[#080F12] hover:bg-[#ffc71f] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F5B800] px-4 py-2.5 text-sm font-bold text-[#080F12] hover:bg-[#ffc71f] transition-colors"
                 >
                   <span>Send a message</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -210,7 +210,7 @@ export function PortfolioShell() {
             </div>
 
             {/* Right Column */}
-            <div className="lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-12">
+            <div className="lg:col-span-6 lg:border-l lg:border-white/15 lg:pl-10">
               <div className="divide-y divide-white/15">
                 {PORTFOLIO_PROFILE.socials.map((item) => {
                   const renderIcon = () => {
@@ -257,7 +257,7 @@ export function PortfolioShell() {
                       href={item.href}
                       target={isEmail ? undefined : "_blank"}
                       rel={isEmail ? undefined : "noopener noreferrer"}
-                      className="group flex items-center justify-between py-4 transition-colors hover:bg-white/[0.02] first:pt-2 last:pb-2"
+                      className="group flex items-center justify-between py-3 transition-colors hover:bg-white/[0.02] first:pt-1.5 last:pb-1.5"
                     >
                       <div className="flex items-center gap-4 min-w-0">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center text-[#16D979]">

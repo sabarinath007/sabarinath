@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowRight, Download, Menu, X } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import type { SectionId } from "@/lib/portfolio-data";
 
 interface NavbarProps {
@@ -103,18 +104,29 @@ export function Navbar({
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-black/10 dark:border-white/15 bg-white/95 dark:bg-[#080F12]/95 px-5 py-4 md:hidden">
+        <div className="border-t border-white/15 bg-[#080F12]/95 px-5 py-4 md:hidden">
           <div className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className="w-full rounded-xl px-4 py-2.5 text-left text-sm font-medium text-slate-700 dark:text-[#A5AFBF] hover:bg-white/5"
+                className="w-full rounded-xl px-4 py-2.5 text-left text-sm font-medium text-[#A5AFBF] hover:bg-white/5"
               >
                 {item.label}
               </button>
             ))}
+            <a
+              href="https://wa.me/917907491749"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#16D979] px-4 py-2.5 text-sm font-bold text-[#080F12] shadow-[0_0_20px_rgba(22,217,121,0.25)] hover:bg-[#19ea83] transition-colors"
+            >
+              <SiWhatsapp className="h-4 w-4" />
+              <span>Chat on WhatsApp</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
             <button
               type="button"
               onClick={handleDownloadCV}
