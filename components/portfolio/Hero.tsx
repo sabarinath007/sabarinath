@@ -1,36 +1,38 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, Rocket, Send } from "lucide-react";
+import { ArrowRight, Send } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import type { SectionId } from "@/lib/portfolio-data";
 import { AvailabilityBadge } from "./AvailabilityBadge";
 import { TechStack } from "./TechStack";
 import { DeveloperIllustration } from "./DeveloperIllustration";
 import { ScrollIndicator } from "./ScrollIndicator";
 
-const TOTAL_DURATION_MS = 4000;
-const REVEAL_HEADLINE_MS = 1000;
-const FRAME_SOURCES = Array.from(
-  { length: 9 },
+const FRAME_START_MS = [
+  0,    // 0 — seated at the desk
+  400,  // 1 — start turning
+  800,  // 2 — continue turning
+  1200, // 3 — finish turning and stand
+  1600, // 4 — face the viewer and start the introduction
+  2200, // 5 — continue the introduction
+  2800, // 6 — gesture
+  3400, // 7 — finish the gesture
+  4000, // 8 — arms crossed, final pose
+] as const;
+
+const TOTAL_DURATION_MS = 5000;
+const REVEAL_HEADLINE_MS = FRAME_START_MS[4];
+
+const FRAME_SOURCES = FRAME_START_MS.map(
   (_, i) => `/images/image-${i}.png`,
 );
 
-/**
- * Maps elapsed time (0..3000ms) synced to the voice intro ("Hey, I am Sabarinath"):
- * - 0.00s - 1.00s: frames 0-3 (standing up & turning before "Hey")
- * - 1.00s - 2.60s: frames 4-7 (introduction gestures during "Hey, I am Sabarinath")
- * - 2.60s - 3.00s: frame 8 (final pose, held)
- */
 function getFrameForElapsed(elapsedMs: number): number {
-  if (elapsedMs < 250) return 0;
-  if (elapsedMs < 500) return 1;
-  if (elapsedMs < 750) return 2;
-  if (elapsedMs < 1000) return 3;
-  if (elapsedMs < 1400) return 4;
-  if (elapsedMs < 1800) return 5;
-  if (elapsedMs < 2200) return 6;
-  if (elapsedMs < 2600) return 7;
-  return 8;
+  for (let i = FRAME_START_MS.length - 1; i > 0; i--) {
+    if (elapsedMs >= FRAME_START_MS[i]) return i;
+  }
+  return 0;
 }
 
 interface HeroProps {
@@ -238,15 +240,16 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
-            <button
-              type="button"
-              onClick={() => onNavigate("projects")}
+            <a
+              href="https://wa.me/917907491749"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-[#16D979] px-5 py-2.5 text-xs sm:text-sm font-bold text-[#080F12] shadow-[0_0_24px_rgba(22,217,121,0.28)] hover:bg-[#19ea83] transition-colors"
             >
-              <Rocket className="h-4 w-4" />
-              <span>Explore My Projects</span>
+              <SiWhatsapp className="h-4 w-4" />
+              <span>Chat on WhatsApp</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
 
             <button
               type="button"
