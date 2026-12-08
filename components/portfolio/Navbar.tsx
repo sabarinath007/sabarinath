@@ -28,24 +28,13 @@ export function Navbar({
   };
 
   const handleDownloadCV = () => {
-    const cvContent = [
-      "SABARI — Developer | Technology Enthusiast | Problem Solver",
-      "Email: sabari.dev@example.com",
-      "",
-      "SUMMARY",
-      "Postgraduate computer applications student (MCA - IGNOU) passionate about scalable web applications, artificial intelligence, and cybersecurity.",
-      "",
-      "TECH STACK",
-      "React, Next.js, TypeScript, Node.js, PostgreSQL, Tailwind CSS, Python, Django, MongoDB, AI/ML, Cybersecurity",
-    ].join("\n");
-
-    const blob = new Blob([cvContent], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = "Sabari_Developer_CV.txt";
+    a.href = "/resume/resume.pdf";
+    a.download = "resume.pdf";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+    setMobileOpen(false);
   };
 
   return (

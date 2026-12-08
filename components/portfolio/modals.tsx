@@ -2,76 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { CheckCircle2, MessageCircle, Send, Sparkles, X } from "lucide-react";
-import { PORTFOLIO_PROFILE, type ProjectItem } from "@/lib/portfolio-data";
-import { ProjectVisual } from "./project-visuals";
-
-export function ProjectDetailModal({
-  project,
-  onClose,
-}: {
-  project: ProjectItem | null;
-  onClose: () => void;
-}) {
-  if (!project) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-xl rounded-3xl border border-black/10 dark:border-white/15 bg-white dark:bg-[#101A1E] p-6 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close project details"
-          className="absolute right-4 top-4 rounded-full p-2 text-slate-500 dark:text-[#A5AFBF] hover:bg-slate-100 dark:hover:bg-white/10"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        <ProjectVisual type={project.visualType} />
-
-        <h3 className="mt-5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-[#F4F6FC]">
-          {project.title}
-        </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-[#A5AFBF]">
-          {project.description}
-        </p>
-
-        <div className="mt-4 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#087A49] dark:text-[#16D979]">
-            Key Highlights
-          </p>
-          <ul className="space-y-1.5">
-            {project.highlights.map((item) => (
-              <li
-                key={item}
-                className="flex items-start gap-2 text-sm text-slate-700 dark:text-[#A5AFBF]"
-              >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16D979]" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md border border-black/8 dark:border-white/15 bg-slate-100 dark:bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-[#F4F6FC]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
+import { PORTFOLIO_PROFILE } from "@/lib/portfolio-data";
 
 export function ContactModal({
   open,
