@@ -21,7 +21,6 @@ const FRAME_START_MS = [
 ] as const;
 
 const TOTAL_DURATION_MS = 5000;
-const REVEAL_HEADLINE_MS = FRAME_START_MS[4];
 
 const FRAME_SOURCES = FRAME_START_MS.map(
   (_, i) => `/images/image-${i}.png`,
@@ -41,7 +40,6 @@ interface HeroProps {
 
 export function Hero({ onNavigate, onOpenContact }: HeroProps) {
   const [currentFrame, setCurrentFrame] = useState(0);
-  const [showHeadline, setShowHeadline] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const rafRef = useRef<number | null>(null);
@@ -63,7 +61,6 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
     stopPlayback();
     const myRunId = ++runIdRef.current;
     setCurrentFrame(0);
-    setShowHeadline(false);
     setIsPlaying(true);
 
     if (audioRef.current && !isMutedRef.current) {
@@ -82,15 +79,10 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
       const frame = getFrameForElapsed(elapsed);
       setCurrentFrame(frame);
 
-      if (elapsed >= REVEAL_HEADLINE_MS) {
-        setShowHeadline(true);
-      }
-
       if (elapsed < TOTAL_DURATION_MS) {
         rafRef.current = requestAnimationFrame(tick);
       } else {
         setCurrentFrame(8);
-        setShowHeadline(true);
         setIsPlaying(false);
         rafRef.current = null;
       }
@@ -100,9 +92,7 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
   }, [stopPlayback]);
 
   useEffect(() => {
-    const audio = new Audio(
-      "/audio/WhatsApp%20Audio%202026-12-07%20at%2011.48.06%20PM.mp4",
-    );
+    const audio = new Audio("/audio/SABARI.mpeg");
     audio.preload = "auto";
     audio.volume = 1;
     audioRef.current = audio;
@@ -113,7 +103,6 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
       stopPlayback();
       runIdRef.current += 1;
       setCurrentFrame(8);
-      setShowHeadline(true);
       setIsPlaying(false);
     };
 
@@ -175,7 +164,6 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
   const handleReplay = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCurrentFrame(8);
-      setShowHeadline(true);
       setIsPlaying(false);
       return;
     }
@@ -207,13 +195,9 @@ export function Hero({ onNavigate, onOpenContact }: HeroProps) {
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-120px)] max-w-7xl flex-col lg:flex-row items-center gap-8 px-5 pt-8 pb-4 sm:px-8 lg:py-10">
         {/* Left Column (~45%) */}
         <div className="w-full lg:w-[45%] space-y-5">
-          {/* Headline revealed at FRAME_START_MS[4], fixed space reserved */}
+          {/* Headline */}
           <div className="min-h-[112px] sm:min-h-[144px] flex items-center">
-            <h1
-              className={`text-4xl sm:text-5xl xl:text-[4.1rem] font-black uppercase tracking-tight leading-[1.04] text-[#F4F6FC] transition-opacity duration-500 ${
-                showHeadline ? "opacity-100" : "opacity-0"
-              }`}
-            >
+            <h1 className="text-4xl sm:text-5xl xl:text-[4.1rem] font-black uppercase tracking-tight leading-[1.04] text-[#F4F6FC]">
               <span className="block">HEY, I&apos;M</span>
               <span className="relative inline-block mt-1.5 px-2 py-0.5 text-[#080F12]">
                 <span
